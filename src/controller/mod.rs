@@ -1,2 +1,3 @@
 pub mod vuelo_controller;
 pub mod pasajero_controller;
+pub mod reserva_controller;
