@@ -66,7 +66,7 @@ pub async fn actualizar_vuelo_por_id(State(pool): State<PgPool>, Path(id_vuelo):
     }
 }
 
-pub async fn eliminar_vuelo(State(pool): State<PgPool>, Path(id_vuelo): Path<i32>) -> Json<bool> {
+pub async fn eliminar_vuelo(State(pool): State<PgPool>, Json(id_vuelo): Json<i32>) -> Json<bool> {
     let repo = VuelosRepository::new(pool);
     match repo.eliminar_vuelo(id_vuelo).await {
         Ok(_) => Json(true),

@@ -14,7 +14,7 @@ pub fn Aeropuerto_router(pool: PgPool) -> Router {
     Router::new()
         .route("/Aeropuertos", get(obtener_aeropuerto))
         .route("/Aeropuertos", post(crear_aeropuerto))
-        .route("/Aeropuertos", put(actualizar_aeropuerto))
-        .route("/Aeropuertos", delete(eliminar_aeropuerto))
+        .route("/Aeropuertos/{id_aeropuerto}", put(actualizar_aeropuerto))
+        .route("/Aeropuertos/{id_aeropuerto}", delete(eliminar_aeropuerto))
         .with_state(pool)
 }

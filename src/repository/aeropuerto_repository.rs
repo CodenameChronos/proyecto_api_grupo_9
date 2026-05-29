@@ -26,7 +26,7 @@ impl AeropuertoRepository {
     }
 
     pub async fn crear_aeropuerto(&self, nuevo_aeropuerto: NuevoAeropuerto) -> sqlx::Result<Aeropuerto> {
-        let fila = sqlx::query("INSERT INTO Aeropuerto (codigo_iata, nombre, ciudad) VALUES ($1, $2, $3) RETURNING id_aeropuerto, codigo_iata, nombre, ciudad")
+        let fila = sqlx::query("INSERT INTO Aeropuertos (codigo_iata, nombre, ciudad) VALUES ($1, $2, $3) RETURNING id_aeropuerto, codigo_iata, nombre, ciudad")
             .bind(nuevo_aeropuerto.codigo_iata)
             .bind(nuevo_aeropuerto.nombre)
             .bind(nuevo_aeropuerto.ciudad)

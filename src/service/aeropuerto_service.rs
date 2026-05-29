@@ -13,6 +13,7 @@ pub async fn obtener_aeropuerto(State(pool): State<PgPool>) -> Json<Vec<Aeropuer
 
 pub async fn crear_aeropuerto(State(pool): State<PgPool>, Json(nuevo_Aeropuerto): Json<NuevoAeropuerto>) -> Json<Aeropuerto> {
     let repo = AeropuertoRepository::new(pool);
+    
     match repo.crear_aeropuerto(nuevo_Aeropuerto).await {
         Ok(aeropuerto) => Json(aeropuerto),
         Err(_) => Json(Aeropuerto {
