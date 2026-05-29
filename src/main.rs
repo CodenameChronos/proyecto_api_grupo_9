@@ -7,6 +7,7 @@ mod repository;
 
 //cambiar por los controllers que tengas
 use controller::vuelo_controller::vuelo_router;
+use controller::avion_controller::avion_router;
 use controller::pasajero_controller::pasajero_router;
 use controller::reserva_controller::reserva_router;
 use controller::aeropuerto_controller::Aeropuerto_router;
@@ -33,8 +34,9 @@ async fn main() {
 
 fn unificar_routers(pool: sqlx::PgPool) -> axum::Router {
     let router1 = Aeropuerto_router(pool.clone());
+    let router2 = avion_router(pool.clone());
     let router3 = vuelo_router(pool.clone());
     let router4= pasajero_router(pool.clone());
     let router5= reserva_router(pool.clone());
-    router1.merge(router3).merge(router4).merge(router5)
+    router1.merge(router2).merge(router3).merge(router4).merge(router5)
 }

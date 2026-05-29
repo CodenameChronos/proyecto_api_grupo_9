@@ -17,7 +17,7 @@ pub async fn crear_avion(State(pool): State<PgPool>, Json(nuevo_avion): Json<Nue
         Ok(avion) => Json(avion),
         Err(_) => Json(Avion {
             id_avion: 0,
-            Modelo: "Error al crear avión".to_string(),
+            modelo: "Error al crear avión".to_string(),
             capacidad_pasajeros: 0,
             fabricante: "Error al crear avión".to_string(),
         }), 
@@ -28,7 +28,7 @@ pub async fn actualizar_avion(State(pool): State<PgPool>, Json(avion_actualizado
     let repo = AvionesRepository::new(pool);
     let id = avion_actualizado.id_avion;
     let nuevo_avion = NuevoAvion {
-        Modelo: avion_actualizado.Modelo,
+        modelo: avion_actualizado.modelo,
         capacidad_pasajeros: avion_actualizado.capacidad_pasajeros,
         fabricante: avion_actualizado.fabricante,
     };
@@ -36,7 +36,7 @@ pub async fn actualizar_avion(State(pool): State<PgPool>, Json(avion_actualizado
         Ok(avion) => Json(avion),
         Err(_) => Json(Avion {
             id_avion: 0,
-            Modelo: "Error al actualizar avión".to_string(),
+            modelo: "Error al actualizar avión".to_string(),
             capacidad_pasajeros: 0,
             fabricante: "Error al actualizar avión".to_string(),
         }), 
@@ -46,7 +46,7 @@ pub async fn actualizar_avion(State(pool): State<PgPool>, Json(avion_actualizado
 pub async fn actualizar_avion_por_id(State(pool): State<PgPool>, Path(id_avion): Path<i32>, Json(avion_actualizado): Json<ActualizarAvion>) -> Json<Avion> {
     let repo = AvionesRepository::new(pool);
     let nuevo_avion = NuevoAvion {
-        Modelo: avion_actualizado.Modelo,
+        modelo: avion_actualizado.modelo,
         capacidad_pasajeros: avion_actualizado.capacidad_pasajeros,
         fabricante: avion_actualizado.fabricante,
     };
@@ -54,7 +54,7 @@ pub async fn actualizar_avion_por_id(State(pool): State<PgPool>, Path(id_avion):
         Ok(avion) => Json(avion),
         Err(_) => Json(Avion {
             id_avion: 0,
-            Modelo: "Error al actualizar avión".to_string(),
+            modelo: "Error al actualizar avión".to_string(),
             capacidad_pasajeros: 0,
             fabricante: "Error al actualizar avión".to_string(),
         }), 
