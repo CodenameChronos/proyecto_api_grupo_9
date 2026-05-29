@@ -12,6 +12,20 @@ pub async fn obtener_reservas(State(pool): State<PgPool>) -> Json<Vec<Reserva>> 
     }
 }
 
+pub async fn obtener_reserva_por_id(State(pool): State<PgPool>, Path(id_reserva): Path<i32>) -> Json<Reserva>  {
+    let repo = ReservasRepository::new(pool);
+    match repo.obtener_reserva_por_id(id_reserva).await {
+        Ok(reserva) => Json(reserva),
+        Err(_) => Json(Reserva {
+            id_reserva: 0,
+            id_vuelo: 0,
+            id_pasajero: 0,
+            asiento: "Error al buscar la reserva".to_string(),
+            precio_boleto: dec!(0.0),
+        }),
+    }
+}
+
 pub async fn crear_reserva(State(pool): State<PgPool>, Json(nueva_reserva): Json<NuevaReserva>) -> Json<Reserva> {
     let repo = ReservasRepository::new(pool);
     match repo.crear_reserva(nueva_reserva).await {

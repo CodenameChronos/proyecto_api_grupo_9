@@ -26,6 +26,20 @@ impl ReservasRepository {
         Ok(reservas)
     }
 
+    pub async fn obtener_reserva_por_id(&self, id_reserva: i32) -> sqlx::Result<Reserva> {
+        let fila = sqlx::query("SELECT id_reserva, id_vuelo, id_pasajero, asiento, precio_boleto FROM Reservas WHERE id_reserva = $1")
+            .bind(id_reserva)
+            .fetch_one(&self.pool)
+            .await?;
+        Ok(Reserva {
+            id_reserva: fila.get("id_reserva"),
+            id_vuelo: fila.get("id_vuelo"),
+            id_pasajero: fila.get("id_pasajero"),
+            asiento: fila.get("asiento"),
+            precio_boleto: fila.get("precio_boleto"),
+        })
+    }
+
     pub async fn crear_reserva(&self, nueva_reserva: NuevaReserva) -> sqlx::Result<Reserva> {
         let fila = sqlx::query("INSERT INTO Reservas (id_vuelo, id_pasajero, asiento, precio_boleto) VALUES ($1, $2, $3, $4) RETURNING id_reserva, id_vuelo, id_pasajero, asiento, precio_boleto")
             .bind(nueva_reserva.id_vuelo)
