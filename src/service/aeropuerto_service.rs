@@ -11,6 +11,19 @@ pub async fn obtener_aeropuerto(State(pool): State<PgPool>) -> Json<Vec<Aeropuer
     }
 }
 
+pub async fn obtener_aeropuerto_por_id(State(pool): State<PgPool>, Path(id_aeropuerto): Path<i32>) -> Json<Aeropuerto>  {
+    let repo = AeropuertoRepository::new(pool);
+    match repo.obtener_aeropuerto_por_id(id_aeropuerto).await {
+        Ok(aeropuerto) => Json(aeropuerto),
+        Err(_) => Json(Aeropuerto {
+            id_aeropuerto: 0,
+            codigo_iata: "Error al buscar el aeropuerto".to_string(),
+            nombre: "Error al buscar el aeropuerto".to_string(),
+            ciudad: "Error al buscar el aeropuerto".to_string(),
+        }),
+    }
+}
+
 pub async fn crear_aeropuerto(State(pool): State<PgPool>, Json(nuevo_Aeropuerto): Json<NuevoAeropuerto>) -> Json<Aeropuerto> {
     let repo = AeropuertoRepository::new(pool);
     

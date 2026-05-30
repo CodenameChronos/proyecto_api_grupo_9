@@ -17,7 +17,7 @@ pub async fn obtener_vuelo_por_id(State(pool): State<PgPool>, Path(id_vuelo): Pa
         Ok(vuelo) => Json(vuelo),
         Err(_) => Json(Vuelo {
             id_vuelo: 0,
-            numero_vuelo: "Error al buscar la reserva".to_string(),
+            numero_vuelo: "Error al buscar el vuelo".to_string(),
             id_aeropuerto_origen: 0,
             id_aeropuerto_destino: 0,
             id_avion: 0,

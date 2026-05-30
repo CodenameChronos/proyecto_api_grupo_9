@@ -17,9 +17,9 @@ pub async fn obtener_pasajero_por_id(State(pool): State<PgPool>, Path(id_pasajer
         Ok(pasajero) => Json(pasajero),
         Err(_) => Json(Pasajero {
             id_pasajero: 0,
-            nombre: "Error al buscar la reserva".to_string(),
-            pasaporte: "Error al buscar la reserva".to_string(),
-            nacionalidad: "Error al buscar la reserva".to_string(),
+            nombre: "Error al buscar el pasajero".to_string(),
+            pasaporte: "Error al buscar el pasajero".to_string(),
+            nacionalidad: "Error al buscar el pasajero".to_string(),
         }),
     }
 }

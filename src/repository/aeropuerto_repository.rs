@@ -25,6 +25,19 @@ impl AeropuertoRepository {
         Ok(aeropuerto)
     }
 
+     pub async fn obtener_aeropuerto_por_id(&self, id_aeropuerto: i32) -> sqlx::Result<Aeropuerto> {
+        let fila = sqlx::query("SELECT id_aeropuerto, codigo_iata, nombre, ciudad FROM Aeropuertos WHERE id_aeropuerto = $1")
+            .bind(id_aeropuerto)
+            .fetch_one(&self.pool)
+            .await?;
+        Ok(Aeropuerto {
+            id_aeropuerto: fila.get("id_aeropuerto"),
+            codigo_iata: fila.get("codigo_iata"),
+            nombre: fila.get("nombre"),
+            ciudad: fila.get("ciudad"),
+        })
+    }
+
     pub async fn crear_aeropuerto(&self, nuevo_aeropuerto: NuevoAeropuerto) -> sqlx::Result<Aeropuerto> {
         let fila = sqlx::query("INSERT INTO Aeropuertos (codigo_iata, nombre, ciudad) VALUES ($1, $2, $3) RETURNING id_aeropuerto, codigo_iata, nombre, ciudad")
             .bind(nuevo_aeropuerto.codigo_iata)
