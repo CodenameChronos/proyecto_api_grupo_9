@@ -25,6 +25,20 @@ impl VuelosRepository {
         Ok(vuelos)
     }
 
+    pub async fn obtener_vuelo_por_id(&self, id_vuelo: i32) -> sqlx::Result<Vuelo> {
+        let fila = sqlx::query("SELECT id_vuelo, numero_vuelo, id_aeropuerto_origen, id_aeropuerto_destino, id_avion FROM Vuelos WHERE id_vuelo = $1")
+            .bind(id_vuelo)
+            .fetch_one(&self.pool)
+            .await?;
+        Ok(Vuelo {
+            id_vuelo: fila.get("id_vuelo"),
+            numero_vuelo: fila.get("numero_vuelo"),
+            id_aeropuerto_origen: fila.get("id_aeropuerto_origen"),
+            id_aeropuerto_destino: fila.get("id_aeropuerto_destino"),
+            id_avion: fila.get("id_avion"),
+        })
+    }
+
     pub async fn crear_vuelo(&self, nuevo_vuelo: NuevoVuelo) -> sqlx::Result<Vuelo> {
         let fila = sqlx::query("INSERT INTO Vuelos (numero_vuelo, id_aeropuerto_origen, id_aeropuerto_destino, id_avion) VALUES ($1, $2, $3, $4) RETURNING id_vuelo, numero_vuelo, id_aeropuerto_origen, id_aeropuerto_destino, id_avion")
             .bind(nuevo_vuelo.numero_vuelo)

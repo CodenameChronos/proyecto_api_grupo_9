@@ -1,6 +1,6 @@
 use axum::{extract::{Path, State}, Json};
 use sqlx::PgPool;
-use crate::models::pasajero::{Pasajero, NuevoPasajero, ActualizarPasajero};
+use crate::models::pasajero::{self, ActualizarPasajero, NuevoPasajero, Pasajero};
 use crate::repository::pasajero_repository::PasajerosRepository;
 
 pub async fn obtener_pasajeros(State(pool): State<PgPool>) -> Json<Vec<Pasajero>> {
@@ -8,6 +8,19 @@ pub async fn obtener_pasajeros(State(pool): State<PgPool>) -> Json<Vec<Pasajero>
     match repo.obtener_pasajeros().await {
         Ok(pasajeros) => Json(pasajeros),
         Err(_) => Json(vec![]), 
+    }
+}
+
+pub async fn obtener_pasajero_por_id(State(pool): State<PgPool>, Path(id_pasajero): Path<i32>) -> Json<Pasajero>  {
+    let repo = PasajerosRepository::new(pool);
+    match repo.obtener_pasajero_por_id(id_pasajero).await {
+        Ok(pasajero) => Json(pasajero),
+        Err(_) => Json(Pasajero {
+            id_pasajero: 0,
+            nombre: "Error al buscar la reserva".to_string(),
+            pasaporte: "Error al buscar la reserva".to_string(),
+            nacionalidad: "Error al buscar la reserva".to_string(),
+        }),
     }
 }
 

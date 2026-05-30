@@ -25,6 +25,19 @@ impl PasajerosRepository {
         Ok(pasajeros)
     }
 
+    pub async fn obtener_pasajero_por_id(&self, id_pasajero: i32) -> sqlx::Result<Pasajero> {
+        let fila = sqlx::query("SELECT id_pasajero, nombre, pasaporte, nacionalidad FROM Pasajeros WHERE id_pasajero = $1")
+            .bind(id_pasajero)
+            .fetch_one(&self.pool)
+            .await?;
+        Ok(Pasajero {
+            id_pasajero: fila.get("id_pasajero"),
+            nombre: fila.get("nombre"),
+            pasaporte: fila.get("pasaporte"),
+            nacionalidad: fila.get("nacionalidad"),
+        })
+    }
+
     pub async fn crear_pasajero(&self, nuevo_pasajero: NuevoPasajero) -> sqlx::Result<Pasajero> {
         let fila = sqlx::query("INSERT INTO Pasajeros (nombre, pasaporte, nacionalidad) VALUES ($1, $2, $3) RETURNING id_pasajero, nombre, pasaporte, nacionalidad")
             .bind(nuevo_pasajero.nombre)
